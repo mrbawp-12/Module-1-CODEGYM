@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Câu 1 - Tính trung bình cộng</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Câu 1: Tính trung bình cộng số lẻ ở vị trí chẵn</h2>
+        
+        <div>
+            <label for="n">Nhập số phần tử mảng (n ≤ 50): </label>
+            <input type="number" id="n" min="1" max="50">
+            <button onclick="creArr()">Tạo mảng</button>
+        </div>
+        
+        <div id="mangInput" style="display:none; margin-top:15px;">
+            <p>Nhập các phần tử của mảng:</p>
+            <div id="inputElements"></div>
+            <button onclick="tinhToan()">Tính toán</button>
+        </div>
+        
+        <div id="ketQua" class="result"></div>
+    </div>
+
+    <script>
+        let mang = [];
+        
+        function creArr() {
+            let n = parseInt(document.getElementById('n').value);
+            
+            if (isNaN(n) || n <= 0 || n > 50) {
+                alert("n phải là số nguyên từ 1 đến 50. Vui lòng nhập lại!");
+                return;
+            }
+            
+            let html = "";
+            for (let i = 0; i < n; i++) {
+                html += `<input type="number" id="pt${i}" placeholder="Phần tử ${i+1}" style="width:80px;">`;
+            }
+            document.getElementById('inputElements').innerHTML = html;
+            document.getElementById('mangInput').style.display = "block";
+            
+            mang = new Array(n).fill(0);
+            document.getElementById('ketQua').innerHTML = 
+                `<strong>Mảng hiện tại:</strong> [${mang.join(', ')}]`;
+        }
+        
+        function tinhToan() {
+            let n = parseInt(document.getElementById('n').value);
+            mang = [];
+            
+            for (let i = 0; i < n; i++) {
+                let value = parseInt(document.getElementById(`pt${i}`).value);
+                if (isNaN(value)) {
+                    alert(`Vui lòng nhập số nguyên${i+1}!`);
+                    return;
+                }
+                mang.push(value);
+            }
+            
+            let ketQuaHTML = `<strong>Mảng đã nhập:</strong> [${mang.join(', ')}]<br>`;
+            
+            let tong = 0;
+            let dem = 0;
+            let cacSo = [];
+            
+            for (let i = 0; i < mang.length; i++) {
+                if (i % 2 === 0 && mang[i] % 2 !== 0) {
+                    tong += mang[i];
+                    dem++;
+                    cacSo.push(mang[i]);
+                }
+            }
+            
+            if (dem > 0) {
+                let tbc = tong / dem;
+                ketQuaHTML += `<strong>Các số lẻ ở vị trí chẵn:</strong> ${cacSo.join(' + ')}<br>`;
+                ketQuaHTML += `<strong>Số lượng:</strong> ${dem}<br>`;
+                ketQuaHTML += `<strong>Trung bình cộng:</strong> (${cacSo.join('+')})/${dem} = ${tbc.toFixed(2)}`;
+            } else {
+                ketQuaHTML += "<strong>Không có số lẻ ở vị trí chẵn nào trong mảng!</strong>";
+            }
+            
+            document.getElementById('ketQua').innerHTML = ketQuaHTML;
+        }
+    </script>
+</body>
+</html>
